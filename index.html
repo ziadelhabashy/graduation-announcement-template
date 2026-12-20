@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Graduation Announcement Page with Cap Toss – Free HTML Template</title>
+<meta name="description" content="A bold graduation announcement website: your name, degree and class year, a photo, a cap you toss for confetti, ceremony and party details with directions, and a button for friends to send congratulations. Free one-file HTML template.">
+<meta name="keywords" content="graduation announcement, graduation website, class of 2027, graduation party invitation, online graduation card, grad announcement template, html template">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ziadelhabashy.github.io/graduation-announcement-template/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Graduation Announcement Page with Cap Toss – Free HTML Template">
+<meta property="og:description" content="Announce your graduation with a photo, details, a party invite and a cap you toss for confetti.">
+<meta property="og:url" content="https://ziadelhabashy.github.io/graduation-announcement-template/">
+<meta property="og:image" content="https://ziadelhabashy.github.io/graduation-announcement-template/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --main: #8C1D2F;        /* set from CONFIG.SCHOOL_COLOR */
+    --accent: #F3C846;      /* set from CONFIG.ACCENT_COLOR */
+    --paper: #FFFDF8;
+    --ink: #1C1A1A;
+    --ink-soft: #5E5858;
+    --line: rgba(28, 26, 26, .12);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #171515; --ink: #F5F1EA; --ink-soft: #B9B2A8; --line: rgba(245, 241, 234, .14); color-scheme: dark; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font: 17px/1.6 "DM Sans", system-ui, sans-serif;
+    overflow-x: clip; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  h1, h2, .serif { font-family: "Playfair Display", Georgia, serif; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: var(--main); color: #fff;
+    min-height: 100vh; min-height: 100svh;
+    display: grid; align-content: center; justify-items: center; text-align: center;
+    padding: calc(2rem + env(safe-area-inset-top, 0)) 1.25rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, .14), transparent 55%);
+    pointer-events: none;
+  }
+  .class-of { font-weight: 700; color: var(--accent); font-size: 1.05rem; letter-spacing: .04em; position: relative; }
+  .year {
+    font-family: "Playfair Display", Georgia, serif; font-weight: 900;
+    font-size: clamp(6rem, 30vw, 13rem); line-height: .9;
+    color: transparent; -webkit-text-stroke: 2px rgba(255, 255, 255, .45);
+    position: absolute; bottom: -.12em; left: 50%; transform: translateX(-50%);
+    pointer-events: none; white-space: nowrap;
+  }
+  .cap-btn {
+    background: none; border: 0; cursor: pointer; position: relative;
+    width: clamp(150px, 42vw, 220px); margin: 1.2rem 0 .6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cap-btn svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .3)); }
+  .cap-btn.toss { animation: toss 1.4s cubic-bezier(.3, .6, .4, 1); }
+  .cap-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 8px; border-radius: 12px; }
+  .cap-hint { font-size: .95rem; opacity: .75; position: relative; min-height: 1.6em; }
+  .hero h1 { font-size: clamp(2.6rem, 11vw, 4.6rem); line-height: 1.02; margin: .8rem 0 .5rem; position: relative; }
+  .degree { font-size: clamp(1.1rem, 4vw, 1.35rem); position: relative; max-width: 30em; }
+  .degree b { color: var(--accent); }
+  .school { opacity: .85; position: relative; margin-top: .2rem; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 4.5rem 1.25rem; }
+  .wrap { max-width: 1000px; margin: 0 auto; }
+  h2 { font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.08; margin-bottom: 1.4rem; }
+  h2 em { font-style: italic; color: var(--main); }
+  @media (prefers-color-scheme: dark) { h2 em { color: var(--accent); } }
+
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.2rem; align-items: center; }
+  @media (min-width: 760px) { .intro { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+  .photo {
+    aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; position: relative;
+    background: var(--main); border: 6px solid var(--accent);
+    transform: rotate(-2deg); box-shadow: 0 30px 50px -25px rgba(0, 0, 0, .45);
+    max-width: 380px; width: 100%; margin: 0 auto;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo .ph { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255, 255, 255, .85); text-align: center; padding: 1rem; }
+  .photo .ph svg { width: 45%; opacity: .5; display: block; margin: 0 auto .6rem; }
+  .photo label { cursor: pointer; font-weight: 500; }
+  .photo input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .intro p { margin-bottom: 1rem; max-width: 34em; }
+  .sig { font-family: "Playfair Display", serif; font-style: italic; font-size: 1.4rem; color: var(--main); }
+  @media (prefers-color-scheme: dark) { .sig { color: var(--accent); } }
+
+  .band { background: var(--main); color: #fff; }
+  .band h2 em { color: var(--accent); }
+  .events { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.2rem; }
+  .event { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .22); border-radius: 16px; padding: 1.6rem 1.4rem; display: grid; gap: .3rem; align-content: start; }
+  .event .kind { color: var(--accent); font-weight: 700; font-size: .95rem; }
+  .event h3 { font-family: "Playfair Display", serif; font-size: 1.6rem; line-height: 1.15; }
+  .event .when { font-weight: 500; }
+  .event .where { opacity: .85; }
+  .event .row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 1rem; }
+  .stat { border-top: 3px solid var(--main); padding-top: .8rem; }
+  @media (prefers-color-scheme: dark) { .stat { border-color: var(--accent); } }
+  .stat b { display: block; font-family: "Playfair Display", serif; font-size: 2.6rem; line-height: 1.05; }
+  .stat span { color: var(--ink-soft); }
+
+  .thanks-list { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .thanks-list li { padding: .45rem 1rem; border-radius: 999px; background: color-mix(in srgb, var(--main) 10%, transparent); border: 1px solid var(--line); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+    min-height: 46px; padding: .6rem 1.3rem; border-radius: 999px;
+    font: 700 1rem "DM Sans", sans-serif; text-decoration: none; cursor: pointer;
+    border: 2px solid var(--accent); background: var(--accent); color: #1C1A1A;
+    transition: transform .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: inherit; border-color: currentColor; }
+  .btn:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .congrats { text-align: center; }
+  .congrats form { max-width: 480px; margin: 0 auto; display: grid; gap: .8rem; text-align: left; }
+  .congrats input, .congrats textarea {
+    width: 100%; font: 16px/1.4 "DM Sans", sans-serif; padding: .75rem .9rem; min-height: 46px;
+    border-radius: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  }
+  .congrats textarea { min-height: 100px; resize: vertical; }
+  .congrats .btn { justify-self: center; background: var(--main); border-color: var(--main); color: #fff; }
+  .sent { font-family: "Playfair Display", serif; font-size: 1.5rem; margin-top: 1rem; }
+  [hidden] { display: none !important; }
+
+  footer { background: #141212; color: #eee; text-align: center; padding: 2.4rem 1rem calc(2.4rem + env(safe-area-inset-bottom, 0)); }
+  footer b { color: var(--accent); }
+
+  .confetti { position: fixed; top: -14px; width: 9px; height: 14px; pointer-events: none; z-index: 9; animation: drop linear forwards; }
+
+  @keyframes toss {
+    0% { transform: translateY(0) rotate(0); }
+    45% { transform: translateY(-48vh) rotate(380deg); }
+    100% { transform: translateY(0) rotate(720deg); }
+  }
+  @keyframes drop { to { transform: translate(var(--dx), 110vh) rotate(var(--r)); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="class-of" id="classOf"></p>
+  <button class="cap-btn" id="cap" type="button" aria-label="Toss the cap">
+    <svg viewBox="0 0 200 150" aria-hidden="true">
+      <path d="M50 70 L50 112 Q100 140 150 112 L150 70 Z" fill="#1C1A1A"/>
+      <path d="M50 108 Q100 134 150 108" stroke="#2c2929" stroke-width="4" fill="none"/>
+      <path d="M100 20 L195 58 L100 96 L5 58 Z" fill="#232020"/>
+      <path d="M100 20 L195 58 L100 96 L5 58 Z" fill="none" stroke="#3a3636" stroke-width="2"/>
+      <circle cx="100" cy="58" r="6" class="tassel-c"/>
+      <path d="M100 58 Q150 64 168 72 L168 112" stroke-width="3.5" fill="none" class="tassel-s"/>
+      <path d="M162 110 h12 l3 26 h-18 Z" class="tassel-f"/>
+    </svg>
+  </button>
+  <p class="cap-hint" id="capHint"></p>
+  <h1 id="name"></h1>
+  <p class="degree" id="degree"></p>
+  <p class="school" id="school"></p>
+  <div class="year" id="bigYear" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap intro">
+      <div class="photo" id="photo"></div>
+      <div>
+        <h2 id="introTitle"></h2>
+        <div id="introText"></div>
+        <p class="sig" id="sig"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="eventsSec">
+    <div class="wrap">
+      <h2 id="eventsTitle"></h2>
+      <div class="events" id="events"></div>
+    </div>
+  </section>
+
+  <section id="statsSec">
+    <div class="wrap">
+      <h2 id="statsTitle"></h2>
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+
+  <section id="thanksSec" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="thanksTitle"></h2>
+      <ul class="thanks-list" id="thanksList"></ul>
+    </div>
+  </section>
+
+  <section class="congrats" id="congrats" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <h2 id="congratsTitle"></h2>
+      <form id="cForm" novalidate>
+        <input type="text" id="cName" name="cName" placeholder="Your name" autocomplete="name" aria-label="Your name">
+        <textarea id="cMsg" name="cMsg" placeholder="Your message" aria-label="Your message"></textarea>
+        <button class="btn" type="submit">Send congratulations</button>
+      </form>
+      <p class="sent" id="sent" hidden></p>
+      <p style="margin-top:1rem" id="waWrap" hidden><a class="btn" id="waBtn" target="_blank" rel="noopener">Send it on WhatsApp</a></p>
+    </div>
+  </section>
+</main>
+
+<footer><p id="foot"></p></footer>
+
+<script>
+  // ============ EDIT THIS: everything personal is here ============
+  const CONFIG = {
+    NAME: 'Graduate Name',
+    YEAR: '2027',
+    DEGREE: 'Bachelor of [Your Degree]',
+    MAJOR: '[Your Major]',
+    SCHOOL: '[University or School Name]',
+
+    SCHOOL_COLOR: '#8C1D2F',            // main color (your school's color)
+    ACCENT_COLOR: '#F3C846',            // highlight color
+
+    PHOTO: '',                           // a link to your photo, e.g. 'me.jpg' put next to index.html ('' = visitors see an empty frame)
+
+    INTRO_TITLE: 'I did it!',
+    INTRO: [
+      '[A few lines about this moment and what comes next]',
+      '[A line of thanks to the people who helped you]'
+    ],
+    SIGNATURE: 'With gratitude, {{FIRST}}',
+
+    EVENTS_TITLE: 'Come celebrate',
+    EVENTS: [
+      { kind: 'Ceremony', title: '[Commencement ceremony]', date: '2027-06-20T10:00', where: '[Place, City]', map: '[Place, City]' },
+      { kind: 'Party',    title: '[Graduation party]',      date: '2027-06-21T19:00', where: '[Place, City]', map: '[Place, City]' }
+    ],                                   // map: what to search on Google Maps ('' = no directions button)
+
+    STATS_TITLE: 'By the numbers',
+    STATS: [
+      ['4', 'years'],
+      ['[0]', 'cups of coffee'],
+      ['[0]', 'all-nighters'],
+      ['1', 'degree']
+    ],                                   // leave empty [] to hide
+
+    THANKS_TITLE: 'Thank you',
+    THANKS: ['Mom', 'Dad', '[Friend]', '[Teacher]'],   // leave empty [] to hide
+
+    CONGRATS_TITLE: 'Leave a note',
+    CONGRATS_SENT: 'Thank you so much, {{NAME}}!',
+    WHATSAPP_NUMBER: '',                 // optional: your number with country code, digits only
+    NTFY_TOPIC: ''                       // optional: get each note as a phone notification (ntfy.sh)
+  };
+
+  // ---------- Fills the page from CONFIG (no need to edit below) ----------
+  {
+    const C = CONFIG;
+    const $ = id => document.getElementById(id);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const first = String(C.NAME).trim().split(/\s+/)[0];
+    const root = document.documentElement.style;
+    root.setProperty('--main', C.SCHOOL_COLOR);
+    root.setProperty('--accent', C.ACCENT_COLOR);
+    document.querySelector('.tassel-c').setAttribute('fill', C.ACCENT_COLOR);
+    document.querySelector('.tassel-s').setAttribute('stroke', C.ACCENT_COLOR);
+    document.querySelector('.tassel-f').setAttribute('fill', C.ACCENT_COLOR);
+
+    document.title = C.NAME + ' · Class of ' + C.YEAR;
+    $('classOf').textContent = 'Class of ' + C.YEAR;
+    $('bigYear').textContent = C.YEAR;
+    $('name').textContent = C.NAME;
+    $('degree').innerHTML = 'has graduated with a <b></b>';
+    $('degree').querySelector('b').textContent = C.DEGREE + (C.MAJOR ? ' in ' + C.MAJOR : '');
+    $('school').textContent = C.SCHOOL;
+    $('capHint').textContent = 'Toss the cap';
+
+    // photo (visitors can preview their own photo; set PHOTO to make it permanent)
+    const ph = $('photo');
+    const showImg = src => { ph.innerHTML = ''; const im = new Image(); im.src = src; im.alt = C.NAME; ph.appendChild(im); };
+    if (C.PHOTO) showImg(C.PHOTO);
+    else {
+      ph.innerHTML = '<div class="ph"><div><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>' +
+        '<label for="pick">Add a photo</label><input id="pick" type="file" accept="image/*"></div></div>';
+      $('pick').addEventListener('change', e => { const f = e.target.files[0]; if (f) showImg(URL.createObjectURL(f)); });
+    }
+
+    $('introTitle').innerHTML = '';
+    const it = C.INTRO_TITLE.split(' ');
+    $('introTitle').append(it.slice(0, -1).join(' ') + ' ');
+    const em = document.createElement('em'); em.textContent = it.slice(-1)[0]; $('introTitle').append(em);
+    C.INTRO.forEach(t => { const p = document.createElement('p'); p.textContent = t; $('introText').appendChild(p); });
+    $('sig').textContent = C.SIGNATURE.replace(/\{\{FIRST\}\}/g, first);
+
+    // events
+    $('eventsTitle').textContent = C.EVENTS_TITLE;
+    const pad = n => String(n).padStart(2, '0');
+    const gfmt = d => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00';
+    if (!C.EVENTS.length) $('eventsSec').hidden = true;
+    C.EVENTS.forEach(e => {
+      const d = new Date(e.date), ok = !isNaN(d);
+      const card = document.createElement('div'); card.className = 'event';
+      const add = (tag, cls, text) => { const el = document.createElement(tag); el.className = cls; el.textContent = text; card.appendChild(el); return el; };
+      add('p', 'kind', e.kind); add('h3', '', e.title);
+      add('p', 'when', ok ? d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + ' · ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : e.date);
+      add('p', 'where', e.where);
+      const row = document.createElement('div'); row.className = 'row'; card.appendChild(row);
+      if (e.map) {
+        const a = document.createElement('a'); a.className = 'btn'; a.target = '_blank'; a.rel = 'noopener';
+        a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.map); a.textContent = 'Directions'; row.appendChild(a);
+      }
+      if (ok) {
+        const end = new Date(d.getTime() + 3 * 36e5);
+        const a = document.createElement('a'); a.className = 'btn ghost'; a.target = '_blank'; a.rel = 'noopener';
+        a.href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: C.NAME + ' – ' + e.title, dates: gfmt(d) + '/' + gfmt(end), location: e.where });
+        a.textContent = 'Add to calendar'; row.appendChild(a);
+      }
+      $('events').appendChild(card);
+    });
+
+    // stats & thanks
+    if (C.STATS.length) {
+      $('statsTitle').textContent = C.STATS_TITLE;
+      C.STATS.forEach(([n, l]) => { const d = document.createElement('div'); d.className = 'stat'; d.innerHTML = '<b></b><span></span>'; d.querySelector('b').textContent = n; d.querySelector('span').textContent = l; $('stats').appendChild(d); });
+    } else $('statsSec').hidden = true;
+    if (C.THANKS.length) {
+      $('thanksTitle').textContent = C.THANKS_TITLE;
+      C.THANKS.forEach(t => { const li = document.createElement('li'); li.textContent = t; $('thanksList').appendChild(li); });
+    } else $('thanksSec').hidden = true;
+    if (!C.STATS.length && C.THANKS.length) $('thanksSec').style.paddingTop = '';
+
+    // congratulations
+    $('congratsTitle').textContent = C.CONGRATS_TITLE;
+    $('cForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const n = $('cName').value.trim(), m = $('cMsg').value.trim();
+      if (!n) { $('cName').focus(); return; }
+      const text = '🎓 Congratulations from ' + n + (m ? ':\n' + m : '');
+      if (C.NTFY_TOPIC) fetch('https://ntfy.sh/' + encodeURIComponent(C.NTFY_TOPIC), { method: 'POST', body: text, keepalive: true }).catch(() => {});
+      if (C.WHATSAPP_NUMBER) { $('waBtn').href = 'https://wa.me/' + String(C.WHATSAPP_NUMBER).replace(/\D/g, '') + '?text=' + encodeURIComponent(text); $('waWrap').hidden = false; }
+      $('sent').textContent = C.CONGRATS_SENT.replace(/\{\{NAME\}\}/g, n.split(' ')[0]);
+      $('sent').hidden = false; $('cForm').hidden = true;
+      confetti(80);
+    });
+
+    $('foot').innerHTML = 'Class of <b></b> · ';
+    $('foot').querySelector('b').textContent = C.YEAR;
+    $('foot').append(C.SCHOOL);
+
+    // cap toss + confetti
+    function confetti(n) {
+      if (reduced) return;
+      const colors = [C.ACCENT_COLOR, '#ffffff', C.SCHOOL_COLOR, '#1C1A1A'];
+      for (let i = 0; i < n; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = colors[i % colors.length];
+        c.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+        c.style.setProperty('--r', (Math.random() * 900 - 450) + 'deg');
+        c.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+        c.style.animationDelay = Math.random() * .6 + 's';
+        if (Math.random() < .4) c.style.borderRadius = '50%';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 6000);
+      }
+    }
+    const cap = $('cap');
+    cap.addEventListener('click', () => {
+      cap.classList.remove('toss'); void cap.offsetWidth; cap.classList.add('toss');
+      setTimeout(() => confetti(120), reduced ? 0 : 500);
+      $('capHint').textContent = 'Congratulations, ' + first + '!';
+    });
+    setTimeout(() => confetti(60), 400);
+  }
+</script>
+</body>
+</html>
